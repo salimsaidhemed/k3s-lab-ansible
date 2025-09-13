@@ -32,6 +32,18 @@ It is designed for **CKA/CKAD preparation** and uses **roles** for clean separat
 
 ---
 
+## 🏗️ K3s Lab Architecture
+
+```mermaid
+graph LR
+    Host["host.local.lab<br>192.168.15.2"] ---|SSH/Ansible| Master["k8smaster.local.lab<br>192.168.15.3"]
+    Master ---|K3s Control Plane| Worker1["nod01.local.lab<br>192.168.15.4"]
+    Master ---|K3s Control Plane| Worker2["node02.local.lab<br>192.168.15.5"]
+    Master ---|Bind9 DNS| Worker1
+    Master ---|Bind9 DNS| Worker2
+    Master ---|Bind9 DNS| Host
+```
+
 ## 🔧 Usage
 ### 1. Install Dependencies
 Ensure you have Ansible installed on your **host machine**:
