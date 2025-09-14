@@ -1,0 +1,5 @@
+- name: Configure K3s master
+  hosts: k3s-masters
+  become: true
+  roles:
+    - masters

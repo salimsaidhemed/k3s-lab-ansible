@@ -1,0 +1,51 @@
+---
+# Common role: baseline setup for all nodes
+
+- name: Ensure required packages are installed
+  apt:
+    name:
+      - curl
+      - apt-transport-https
+      - ca-certificates
+      - software-properties-common
+      - nfs-common
+    state: present
+    update_cache: true
+  become: true
+
+- name: Enable IPv4 forwarding
+  sysctl:
+    name: net.ipv4.ip_forward
+    value: "1"
+    state: present
+    reload: yes
+  become: true
+
+- name: Enable bridged networking for iptables (IPv4)
+  sysctl:
+    name: net.bridge.bridge-nf-call-iptables
+    value: "1"
+    state: present
+    reload: yes
+  become: true
+
+- name: Enable bridged networking for iptables (IPv6)
+  sysctl:
+    name: net.bridge.bridge-nf-call-ip6tables
+    value: "1"
+    state: present
+    reload: yes
+  become: true
+
+- name: Load br_netfilter module
+  modprobe:
+    name: br_netfilter
+    state: present
+  become: true
+
+- name: Ensure br_netfilter is persistent across reboots
+  copy:
+    dest: /etc/modules-load.d/k8s.conf
+    content: "br_netfilter\n"
+    mode: "0644"
+  become: true

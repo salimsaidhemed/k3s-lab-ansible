@@ -1,0 +1,5 @@
+- name: Configure K3s Worker Nodes
+  hosts: k3s-workers
+  become: true
+  roles:
+    - workers

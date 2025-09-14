@@ -1,0 +1,4 @@
+# Deploy Cluster
+- import_playbook: common.yml
+- import_playbook: masters.yml
+- import_playbook: workers.yml

@@ -1,0 +1,3 @@
+---
+# vars file for k3s-master
+k3s_server_opts: "--cluster-init"

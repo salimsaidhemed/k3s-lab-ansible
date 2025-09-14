@@ -1,0 +1,6 @@
+---
+- name: Apply common setup to all nodes
+  hosts: all
+  become: true
+  roles:
+    - k3s-common

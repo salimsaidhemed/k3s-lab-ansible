@@ -1,0 +1,18 @@
+---
+# Workers role: join worker nodes to the K3s cluster
+
+- name: Ensure k3s agent is installed
+  shell: |
+    curl -sfL https://get.k3s.io | K3S_URL="https://{{ hostvars[groups['masters'][0]]['ansible_host'] }}:6443" \
+    K3S_TOKEN="{{ hostvars[groups['masters'][0]]['k3s_node_token'] }}" sh -
+  args:
+    creates: /etc/systemd/system/k3s-agent.service
+  become: true
+
+- name: Ensure k3s-agent service is running
+  systemd:
+    name: k3s-agent
+    state: started
+    enabled: true
+  become: true
+
